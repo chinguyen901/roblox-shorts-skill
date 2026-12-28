@@ -136,7 +136,7 @@ Cách tạm cho 3: chạy với `PYTHONUTF8=1`.
 
 ## Nhật ký
 
-- **2026-12-28** — Phân tích video mẫu Slowpoke, tìm repo miễn phí, thêm nguyên `roblox-story-kit/` theo lựa chọn của anh. Còn: cài kit trên máy anh (hỏi trước, dùng `--no-music`), chạy thử render, làm bối cảnh phố và đạo cụ riêng.
+- **2026-12-28** — Phân tích video mẫu Slowpoke, tìm repo miễn phí, thêm nguyên `roblox-story-kit/` theo lựa chọn của anh. Render thử trên máy đám mây (Blender 5.3.1) chạy được. Còn: cài kit trên máy anh (hỏi trước, dùng `--no-music`, workspace ở ổ D theo lời anh).
 - **2026-12-28** — Nối Chatterbox vào `voice.py` (`--chatterbox`), tạo giọng mẫu cho 3 nhân vật. Chưa commit. Còn: anh nghe duyệt giọng nhân vật, OpenCV, lỗi Windows ở `compare.py` và `review.py`.
 - **2026-12-28** — Tìm thấy Chatterbox, Kokoro, FFmpeg đã cài sẵn; tạo mẫu giọng Chatterbox thành công. Chờ anh nghe và quyết định có nối vào `voice.py` không.
 - **2026-12-28** — Cài Blender 5.3.1, viết `convert_rig.py`, sửa `cast.py`/`build.py`/`deliver.py` để dùng `RobloxRig.blend`. Dựng và kiểm tra dàn nhân vật thành công. Chưa commit. Còn: OpenCV, giọng đọc, 3 lỗi Windows.
