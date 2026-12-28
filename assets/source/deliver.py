@@ -1,10 +1,11 @@
-exec((P/'Source/poses.py').read_text())
+exec((P/'Source/poses.py').read_text(encoding='utf-8'))
 credit="""Roblox R6 [Rigged] • youK197_YT (shown on Sketchfab as p0x38 in December 2026)
 https://sketchfab.com/3d-models/roblox-r6-rigged-fd308c3375a94116b5958085ee6d77b8
 CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0/
 Changes • Six characters, R6 pose setup, UV maps, original face and outfit textures, accessories and expression drivers.
 The adapted characters are shared under the same licence.
 """
+if custom:credit=custom+'\nChanges • Six characters, R6 pose setup, UV maps, original face and outfit textures, accessories and expression drivers.\n'
 def save(path):
  b.ops.object.select_all(action='DESELECT')
  ctx.view_layer.objects.active=rigs[0];rigs[0].select_set(True)
@@ -31,7 +32,7 @@ if solo is not None:
  save(P/'Models'/(names[solo]+'.blend'))
 else:
  sc.name='Roblox R6 • Cast'
- (P/'CREDITS.txt').write_text(credit)
+ (P/'CREDITS.txt').write_text(credit,encoding='utf-8')
  if 'beauty' in sys.argv:
   sc.cycles.samples=18
   family();render('Family.png')

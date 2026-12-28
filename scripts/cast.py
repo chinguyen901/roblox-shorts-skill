@@ -3,7 +3,8 @@ import argparse, os, shutil, subprocess, sys
 from pathlib import Path
 
 p = argparse.ArgumentParser(description=__doc__)
-p.add_argument('glb',type=Path,help='Roblox R6 [Rigged] model in GLB format')
+p.add_argument('glb',type=Path,help='Roblox R6 [Rigged] .glb, or a boneless R6 .blend (see convert_rig.py)')
+p.add_argument('--credit',help='Credit line for the base model; needed for any model other than the Sketchfab one')
 p.add_argument('out',type=Path,help='New folder for the cast')
 import glob
 def _blender():
@@ -21,9 +22,18 @@ src=Path(__file__).resolve().parents[1]/'assets'/'source'
 shutil.copytree(src,root/'Source',ignore=shutil.ignore_patterns('__pycache__'))
 for d in ('Textures','Models','Previews'):
     (root/d).mkdir()
-env=dict(os.environ,ROBLOX_R6_GLB=str(glb),PYTHONDONTWRITEBYTECODE='1')
+env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1')
+env.pop('ROBLOX_CREDIT',None)
 def run(cmd):
     subprocess.run(cmd,cwd=root,env=env,check=True)
+credit=a.credit
+if glb.suffix.lower()=='.blend':
+    converted=root/'Source'/'model.glb'
+    run([a.blender,'-b','--factory-startup','--python-exit-code','1','-P',str(Path(__file__).resolve().parent/'convert_rig.py'),'--',str(glb),str(converted)])
+    credit=credit or f'Base model: {glb.name}, supplied by the user.'
+    glb=converted
+env['ROBLOX_R6_GLB']=str(glb)
+if credit:env['ROBLOX_CREDIT']=credit
 for script in ['faces.py','outfits.py']:
     run([sys.executable,'Source/'+script])
 b=[a.blender,'-b','--factory-startup','-t','5','--python-exit-code','1','-P']

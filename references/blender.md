@@ -10,6 +10,8 @@ To build the cast from scratch, use the matching R6 model that the user download
 "$PY" "$S/scripts/cast.py" roblox_r6_rigged.glb Cast01 --solo
 ```
 
+A boneless one-mesh R6 `.blend` with the vertex groups Torso, Head, Left Arm, Right Arm, Left Leg and Right Leg works in place of the GLB: `cast.py rig.blend Cast01`. `scripts/convert_rig.py` adds the six bones, splits off the head and writes `Source/model.glb`. The Sketchfab credit does not apply to such a model, so pass its own with `--credit "..."`.
+
 Use `--blender` to set the Blender executable. `--solo` also writes six single-character files. The tool creates a new folder with face sheets, outfit atlases, a packed .blend file and credits. It does not change the original GLB. It checks the face drivers and bones of all six rigs. The names are Kid, Mom, Dad, Friend, Captain and Passenger.
 
 These six are a template. When a story needs other characters, copy `assets/source` into the project and adapt names, skin, expressions, outfits, hair, accessories, height and bone mapping there. Give every film its own look. Do not apply the old mapping to a new GLB before you have measured its bone names, rest axis, scale, UVs and vertex groups. The [credits](../assets/CREDITS.txt) apply only to this rig.

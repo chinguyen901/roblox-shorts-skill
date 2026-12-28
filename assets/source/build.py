@@ -8,6 +8,7 @@ b.ops.wm.read_factory_settings(use_empty=True)
 D=b.data;ctx=b.context;sc=ctx.scene
 ctx.preferences.filepaths.save_version=0
 src=os.environ['ROBLOX_R6_GLB']
+custom=os.environ.get('ROBLOX_CREDIT')
 b.ops.import_scene.gltf(filepath=src)
 arm0=next(o for o in sc.objects if o.type=='ARMATURE')
 body0=D.objects['Object_19'];head0=D.objects['Object_18']
@@ -188,7 +189,7 @@ for n,who in enumerate(names):
  for p in arm.data.bones:
   if '_end_' in p.name or 'root' in p.name:p.hide=True
  arm['Expression']=initial[n];arm.id_properties_ui('Expression').update(min=0,max=29,default=0,description='0–29 • '+', '.join(str(j)+' '+t for j,t in enumerate(titles)))
- arm['Credit']='youK197_YT • Roblox R6 [Rigged] • CC BY-SA 4.0'
+ arm['Credit']=custom or 'youK197_YT • Roblox R6 [Rigged] • CC BY-SA 4.0'
  for o0 in [head0,body0]:
   face=o0==head0;o=o0.copy();o.data=o0.data.copy();o.parent=arm;group.objects.link(o)
   o.name=who+(' | Face' if face else ' | Outfit');o.data.name=o.name;o.data.materials.append(texture(face))
@@ -197,7 +198,7 @@ for n,who in enumerate(names):
  extras()
  if n==2:bag()
  group.asset_mark()
- group.asset_data.description='Roblox R6 • '+who+' • Expression 0–29 • youK197_YT base model / CC BY-SA 4.0'
+ group.asset_data.description='Roblox R6 • '+who+' • Expression 0–29 • '+(custom or 'youK197_YT base model / CC BY-SA 4.0')
 for o in [body0,head0,arm0]:D.objects.remove(o,do_unlink=True)
 group=D.collections.new('Studio');sc.collection.children.link(group)
 def link(o):group.objects.link(o);return o
@@ -230,4 +231,4 @@ if solo is None:layout([1,0,2],1.51,1050,558,4.72)
 if 'preview' in sys.argv:
  render('Test.png')
 else:
- exec((P/'Source/deliver.py').read_text())
+ exec((P/'Source/deliver.py').read_text(encoding='utf-8'))

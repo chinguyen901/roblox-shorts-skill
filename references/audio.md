@@ -28,6 +28,16 @@ D I can see you!
 - Music and effects are optional. The outputs are `Mix.wav`, `Mix.srt`, `Voice.wav`, `Music.wav` and `FX.wav`. A missing music or effects channel stays silent. If the music is too short, the tool fills the end with silence. If the edit needs it, prepare a loop with a crossfade at a suitable beat. The effects input is a timed channel that starts at zero. Create missing effects separately during production.
 - The user chooses the music and checks its licence. A song that is easy to find online is not free to use for that reason alone. The YouTube Audio Library is a safer source.
 
+## Chatterbox instead of Kokoro
+
+If a shorts-studio install already has Chatterbox, use it with no new downloads:
+
+```sh
+"$PY" "$S/scripts/voice.py" story.txt Audio01 --chatterbox path/to/shorts-studio/voice_paths.json --roles Voices/roles.json
+```
+
+`roles.json` maps each role code to a speaker WAV of about 10 s, relative to that file, or `null` for the built-in voice, for example `{"N": null, "M": "mom.wav", "D": "dad.wav", "F": "friend.wav"}`. Only use recordings the user has rights to, or synthetic ones. Without `--roles` every role uses the built-in voice. The outputs are the same as with Kokoro. The Kokoro speed factors per role are not applied; `--tempo` still is. It is slow on a CPU, so tell the user before a long script.
+
 ## Mix
 
 Use a 48 kHz stereo project with clear centred speech, low music and ambience that fits the scene. Pull back other effects when a sound that matters to the story comes back. For an impact, design a short attack, a low body and a tail that fits the space. Irregular metal clicks work for a chain, filtered noise for a wave, and clearly different short and long sounds for a signal. Start each effect at the physical contact. If a syllable is hard to understand, lower the other layers first.
