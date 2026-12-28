@@ -225,10 +225,11 @@ def bulb(ch, keys=((0, 0),), z=2.0, s=1.0, dead=False, power=260):
         a = k * math.tau / 10
         box(f"{n}_ry{k}", (.09, .09, .42), (math.sin(a) * 1.0, 0, math.cos(a) * 1.0), rm, .03, rot=(0, math.degrees(a), 0), parent=rays, coll=ch.coll)
     step(em, [(t, v * 3.2) for t, v in keys]); step(lo.data, [(t, v * power) for t, v in keys], "energy")
-    for t, v in keys:                              # rays pop out on every ding
-        f = F(t)
+    for i, (t, v) in enumerate(keys):              # rays pop out on every ding
+        f = F(t); end = F(keys[i + 1][0]) - 1 if i + 1 < len(keys) else 10 ** 9   # a pop never runs into the next key
         for ff, sc in (((f - 1, .001), (f, .6), (f + 3, 1.25 * min(v, 1.5)), (f + 7, 1.0 * min(v, 1.5))) if v > .5 else ((f, .001),)):
-            rays.scale = (sc,) * 3; rays.keyframe_insert("scale", frame=ff)
+            if ff < max(end, f + 1): rays.scale = (sc,) * 3; rays.keyframe_insert("scale", frame=ff)
+        if v > .5 and end < 10 ** 9: rays.keyframe_insert("scale", frame=max(end, f))
     return e
 
 

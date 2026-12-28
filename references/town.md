@@ -10,6 +10,7 @@ An add-on to `roblox-story-kit/` for "In this town ..." Shorts. The user approve
 | `town_render.py` | Stills and final frames. Skips finished frames, so it can be stopped and restarted |
 | `town_finish.py` | One-word captions and the 1080×1920 MP4 |
 | `example/light_bulb/` | The approved sample: script, shots and word times |
+| `example/light_bulb_full/` | The one-minute story: 52 shots with night, rain, lightning, a blackout, counted steps and a hand-in-hand line |
 
 ## Make a film
 
@@ -47,4 +48,8 @@ $PY town/town_finish.py <slug>
 - Raised arms: `armL=(8, 150)` lifts sideways. `armL=(150, 40)` puts the hand in front of the face.
 - Check stills at the start and end of each shot, not only in the middle.
 - `bulb` keys hold until the next key. Give the first key at `t0`.
+- Check a still near the start and near the end of every shot. A pose that is only keyed at the action drifts there from the first frame, so key the resting pose just before it.
+- Keep rain away from the camera: a streak within a few units fills the frame. Move the centre of `rain()` ahead of the camera.
+- Numbers and other floating text must sit inside the narrow 9:16 frame at the end of the camera move too. Remove one before the next lands on the same side.
+- Without a graphics card, `--fast --width 720 --samples 6` gives about 20 frames a minute on 4 cores (90 minutes for one minute of film). Run four processes with interleaved `--shots`.
 - Look at `--fast` stills if the film will be rendered with `--fast`.
