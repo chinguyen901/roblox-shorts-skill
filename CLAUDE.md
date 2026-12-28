@@ -119,6 +119,18 @@ py -3.12 scripts/voice.py story.txt ../AudioXX --chatterbox ../shorts-studio-v8/
 - `..\Voices\`: `roles.json` (N = giọng mặc định; M, D, F = đoạn mẫu `mom/dad/friend.wav` tạo bằng Kokoro `af_heart, am_michael, am_puck`), `demo-4-giong.wav`. Anh chưa nghe 3 giọng nhân vật.
 - Đã chạy thử 5 câu 4 vai, `plan.py` đọc được kết quả. Đường Kokoro cũ của `voice.py` sau khi sửa **chưa chạy thử** (không có model đúng định dạng).
 
+## Phim đã làm
+
+**Phim 1 — "The Red String"** (2026-12-28): 2:10, 1080×1440, 30 fps. Video: `films/the-red-string.mp4` (nhánh `film/the-red-string`). Anh chưa xem duyệt.
+
+Nguồn nằm ở `..\Film01` (ngoài repo, chưa có git):
+- `story.txt` → `voice.py` → `Audio01`; `mix.py` (khoảng lặng, nhạc, tiếng động, `timeline.json`, `captions.ass`).
+- `film.py`: mỗi phân đoạn một hàm, dựng bối cảnh, diễn xuất, bóng bay, camera; lưu `Scenes/v01/*.blend`.
+- `run.sh stills` (ảnh thử), `sheet.py` (ghép ảnh), `chunk.sh` (render chính theo đợt ~9 phút, chạy đến `ALL DONE`).
+- Khung render ở `D:\Film01_render` (ổ C còn ít chỗ).
+
+Kinh nghiệm: máy chỉ có đồ họa tích hợp, 16 GB RAM; EEVEE 1080×1440 mất 1,3–3 giây/khung, cả phim khoảng 2–3 giờ. Render nền dài từng bị dừng vì hết RAM. `motion.py` chạy ở 60 fps, xuất 30 fps bằng cách lấy cách khung. `Voice.wav` là mono. Chatterbox đọc 48 câu mất khoảng nửa giờ trở lại.
+
 ## Lỗi đã biết trên Windows (chưa sửa)
 
 1. `scripts/compare.py`: mở lại `NamedTemporaryFile` khi đang mở → `PermissionError`. Đã thử lại bằng đoạn code tối giản.
@@ -129,6 +141,7 @@ Cách tạm cho 3: chạy với `PYTHONUTF8=1`.
 
 ## Nhật ký
 
+- **2026-12-28** — Làm xong phim 1 "The Red String", commit và push video lên nhánh `film/the-red-string`. Còn: anh xem duyệt, quyết định gộp vào `main`.
 - **2026-12-28** — Nối Chatterbox vào `voice.py` (`--chatterbox`), tạo giọng mẫu cho 3 nhân vật. Chưa commit. Còn: anh nghe duyệt giọng nhân vật, OpenCV, lỗi Windows ở `compare.py` và `review.py`.
 - **2026-12-28** — Tìm thấy Chatterbox, Kokoro, FFmpeg đã cài sẵn; tạo mẫu giọng Chatterbox thành công. Chờ anh nghe và quyết định có nối vào `voice.py` không.
 - **2026-12-28** — Cài Blender 5.3.1, viết `convert_rig.py`, sửa `cast.py`/`build.py`/`deliver.py` để dùng `RobloxRig.blend`. Dựng và kiểm tra dàn nhân vật thành công. Chưa commit. Còn: OpenCV, giọng đọc, 3 lỗi Windows.
