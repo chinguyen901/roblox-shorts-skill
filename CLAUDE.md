@@ -30,6 +30,8 @@ Skill `roblox-shorts` cho Claude Code: làm một Short kiểu Roblox **nguyên 
 | `references/blender.md` | Nhân vật, bảng 30 biểu cảm, API chuyển động, camera |
 | `references/audio.md` | Giọng, mix, chia khung hình |
 | `references/review.md` | Kiểm tra chất lượng, so sánh trước/sau, encode, giao hàng |
+| `roblox-story-kit/` | Bản nguyên của kuorwel/Roblox-shorts-kit (MIT, 2.2-local, commit `2560eb6`). Không sửa trong này |
+| `references/story-kit.md` | Cách cài và dùng kit trên máy anh, những gì kit chưa có |
 | `references/project-structure.md` | Cách chia thư mục và cảnh của một phim |
 | `scripts/convert_rig.py` | `.blend` R6 không xương → GLB cho `cast.py` |
 | `scripts/cast.py` | GLB hoặc `.blend` → dàn 6 nhân vật (copy `assets/source`, chạy faces, outfits, build, verify) |
@@ -44,7 +46,12 @@ Skill `roblox-shorts` cho Claude Code: làm một Short kiểu Roblox **nguyên 
 | `assets/source/verify.py` | Kiểm tra driver biểu cảm, xương, texture đã pack |
 | `assets/CREDITS.txt` | Credit model R6 |
 
-## Luồng làm một phim
+## Hai quy trình
+
+- **Short kiểu "In this town…"** (9:16, cắt nhanh, phụ đề từng từ): dùng nguyên `roblox-story-kit/` theo `references/story-kit.md`. Anh chọn 2026-12-28. Kit có nhân vật riêng, 30 fps, có sẵn dựng cảnh và render.
+- **Quy trình cũ** (nhân vật `RobloxRig.blend`, 60 fps): các lệnh bên dưới. Không trộn hai bộ nhân vật.
+
+## Luồng làm một phim (quy trình cũ)
 
 ```
 cast.py <glb> Cast01 --solo
@@ -55,7 +62,7 @@ Blender render PNG → ffmpeg encode
 review.py Film.mp4 Review01 --plan Plan01/check.json --mix Audio01/Mix.wav
 ```
 
-Repo **không có** script dựng cảnh hay render: phần đó viết mới cho mỗi phim.
+Quy trình cũ **không có** script dựng cảnh hay render: phần đó viết mới cho mỗi phim.
 
 ## Quy tắc bắt buộc
 
@@ -129,6 +136,7 @@ Cách tạm cho 3: chạy với `PYTHONUTF8=1`.
 
 ## Nhật ký
 
+- **2026-12-28** — Phân tích video mẫu Slowpoke, tìm repo miễn phí, thêm nguyên `roblox-story-kit/` theo lựa chọn của anh. Còn: cài kit trên máy anh (hỏi trước, dùng `--no-music`), chạy thử render, làm bối cảnh phố và đạo cụ riêng.
 - **2026-12-28** — Nối Chatterbox vào `voice.py` (`--chatterbox`), tạo giọng mẫu cho 3 nhân vật. Chưa commit. Còn: anh nghe duyệt giọng nhân vật, OpenCV, lỗi Windows ở `compare.py` và `review.py`.
 - **2026-12-28** — Tìm thấy Chatterbox, Kokoro, FFmpeg đã cài sẵn; tạo mẫu giọng Chatterbox thành công. Chờ anh nghe và quyết định có nối vào `voice.py` không.
 - **2026-12-28** — Cài Blender 5.3.1, viết `convert_rig.py`, sửa `cast.py`/`build.py`/`deliver.py` để dùng `RobloxRig.blend`. Dựng và kiểm tra dàn nhân vật thành công. Chưa commit. Còn: OpenCV, giọng đọc, 3 lỗi Windows.

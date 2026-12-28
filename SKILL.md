@@ -14,6 +14,10 @@ Speak with the user in their own language, English by default. For the film itse
 - **System.** This skill has only been run on a Mac with Apple silicon. On Windows or Linux, check font paths, the Blender path and Python commands first, as described in setup.
 - **Output.** Write project files into the user's project folder, never into the skill folder. The tools always write to a new folder. Do not overwrite the user's manual edits or an approved version with a generating script. If an optional tool is missing, use existing project files or an equivalent local method.
 
+## Choose the pipeline
+
+For a new "In this town/world ..." Short in 9:16 with fast cuts and one-word captions, use the complete kit in `roblox-story-kit/` and follow [the kit guide](references/story-kit.md) instead of the steps below. Keep the steps below for existing projects, films with the user's own R6 model, and 3:4 or 60 fps films.
+
 ## Pick up where the project is
 
 - Find the latest working version, the approvals and the sources in the working folder. When the user says "continue", do not redo a finished analysis, cast or voice. For a film with several scenes, use the [project structure](references/project-structure.md).

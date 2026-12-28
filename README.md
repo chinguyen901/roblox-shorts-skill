@@ -40,6 +40,8 @@ The character model is "Roblox R6 [Rigged]" by youK197_YT on Sketchfab, licensed
   `Character model: "Roblox R6 [Rigged]" by youK197_YT, CC BY-SA 4.0, modified. https://sketchfab.com/3d-models/roblox-r6-rigged-fd308c3375a94116b5958085ee6d77b8`
 - **Share alike.** If you share a changed version of the model, such as the .blend characters this skill builds, use the same licence.
 
+The folder `roblox-story-kit/` is an unmodified copy of [kuorwel/Roblox-shorts-kit](https://github.com/kuorwel/Roblox-shorts-kit) (version 2.2-local) with its own [MIT licence](roblox-story-kit/LICENSE). How to use it: [references/story-kit.md](references/story-kit.md).
+
 The Kokoro voice model has the Apache 2.0 licence. Check the rights to your music yourself.
 
 This project is not affiliated with or endorsed by Roblox Corporation.
