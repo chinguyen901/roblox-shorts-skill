@@ -51,5 +51,5 @@ $PY town/town_finish.py <slug>
 - Check a still near the start and near the end of every shot. A pose that is only keyed at the action drifts there from the first frame, so key the resting pose just before it.
 - Keep rain away from the camera: a streak within a few units fills the frame. Move the centre of `rain()` ahead of the camera.
 - Numbers and other floating text must sit inside the narrow 9:16 frame at the end of the camera move too. Remove one before the next lands on the same side.
-- Without a graphics card, `--fast --width 720 --samples 6` gives about 20 frames a minute on 4 cores (90 minutes for one minute of film). Run four processes with interleaved `--shots`.
+- Without a graphics card, `--fast --width 720 --samples 6` gives about 20 frames a minute on 4 cores (90 minutes for one minute of film). Run four processes with interleaved `--shots`. Never give the same shot to two processes at once: both write `part_<shot>.png` and the frames get mixed up. Each process needs about 2 GB of memory.
 - Look at `--fast` stills if the film will be rendered with `--fast`.

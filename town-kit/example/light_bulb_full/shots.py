@@ -240,11 +240,11 @@ def s20(t0, t1):
     c = Cam(); c.key(t0, (-3.2, -4.0, 5.0), (0, 9, 4.6), lens=25); c.key(t1, (-1.4, -4.4, 4.4), (0, 5.4, 4.8), lens=25); sfx(t0 + .3, "thud", .4); sfx(t0 + .6, "thud", .4)
 
 
-def feet(t0, t1, labels, y0=6, size=1.5):
+def feet(t0, t1, labels, y0=6, size=1.5, dx=1.75):
     night(False); keyl((0, 3, 1.5), 1.5, (-3, -7, 3)); h = hero(t0, t1, "determined", (0, y0, 0)); n = len(labels); st = (t1 - t0) / n
     h.walk(t0, t1, (0, y0, 0), (0, y0 - 1.6 * n * .8, 0), rate=1 / st / 2, swing=34)
     bulb(h, [(t0, 0)], dead=True)
-    for k, (t, l) in enumerate(labels): num(l, ((-1.75, 1.75)[k % 2], y0 - 1.6 - (k + .5) * 1.28, 1.0), t, size, until=labels[k + 1][0] if k + 1 < n else None); sfx(t, "thud", .8); sfx(t, "clink", .35)
+    for k, (t, l) in enumerate(labels): num(l, ((-dx, dx)[k % 2], y0 - 1.6 - (k + .5) * 1.28, 1.0), t, size, until=labels[k + 1][0] if k + 1 < n else None); sfx(t, "thud", .8); sfx(t, "clink", .35)
     c = Cam(); c.key(t0, (1.0, y0 - 8.6, 1.5), (0, y0, 2.3), lens=21); c.key(t1, (-.5, y0 - 1.28 * n - 7.6, 1.3), (0, y0 - 1.28 * n, 2.3), lens=21)
     return h
 
@@ -356,7 +356,7 @@ def s34(t0, t1):
 
 @S(35, 149, 152, "I just counted: first steps")
 def s35(t0, t1):
-    st = (t1 - t0) / 3; feet(t0, t1, [(t0 + .04 + st * k, str(k + 1)) for k in range(3)]); rain(t0, t1);
+    st = (t1 - t0) / 3; feet(t0, t1, [(t0 + .04 + st * k, str(k + 1)) for k in range(3)], dx=1.4); rain(t0, t1);
 
 
 @S(36, 152, 156, "ten, twenty, thirty, forty")
