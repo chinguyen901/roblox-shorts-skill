@@ -16,7 +16,7 @@ Speak with the user in their own language, English by default. For the film itse
 
 ## Choose the pipeline
 
-For a new "In this town/world ..." Short in 9:16 with fast cuts and one-word captions, use the complete kit in `roblox-story-kit/` and follow [the kit guide](references/story-kit.md) instead of the steps below. Keep the steps below for existing projects, films with the user's own R6 model, and 3:4 or 60 fps films.
+For a new "In this town/world ..." Short in 9:16 with fast cuts and one-word captions, use the complete kit in `roblox-story-kit/` and follow [the kit guide](references/story-kit.md) instead of the steps below. Use the look and tools in `town-kit/` on top of it, as described in [the town guide](references/town.md); the user has approved that look. Keep the steps below for existing projects, films with the user's own R6 model, and 3:4 or 60 fps films.
 
 ## Pick up where the project is
 

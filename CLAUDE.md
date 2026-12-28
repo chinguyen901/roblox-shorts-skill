@@ -32,6 +32,8 @@ Skill `roblox-shorts` cho Claude Code: làm một Short kiểu Roblox **nguyên 
 | `references/review.md` | Kiểm tra chất lượng, so sánh trước/sau, encode, giao hàng |
 | `roblox-story-kit/` | Bản nguyên của kuorwel/Roblox-shorts-kit (MIT, 2.2-local, commit `2560eb6`). Không sửa trong này |
 | `references/story-kit.md` | Cách cài và dùng kit trên máy anh, những gì kit chưa có |
+| `town-kit/` | Phần bổ sung của mình trên kit: phố, tóc, bóng đèn, giọng, âm thanh, render, phụ đề, ví dụ `light_bulb`. Anh duyệt phong cách 2026-12-28 |
+| `references/town.md` | Cách làm phim bằng `town-kit/`, các lỗi đã gặp |
 | `references/project-structure.md` | Cách chia thư mục và cảnh của một phim |
 | `scripts/convert_rig.py` | `.blend` R6 không xương → GLB cho `cast.py` |
 | `scripts/cast.py` | GLB hoặc `.blend` → dàn 6 nhân vật (copy `assets/source`, chạy faces, outfits, build, verify) |
@@ -48,7 +50,7 @@ Skill `roblox-shorts` cho Claude Code: làm một Short kiểu Roblox **nguyên 
 
 ## Hai quy trình
 
-- **Short kiểu "In this town…"** (9:16, cắt nhanh, phụ đề từng từ): dùng nguyên `roblox-story-kit/` theo `references/story-kit.md`. Anh chọn 2026-12-28. Kit có nhân vật riêng, 30 fps, có sẵn dựng cảnh và render.
+- **Short kiểu "In this town…"** (9:16, cắt nhanh, phụ đề từng từ): dùng nguyên `roblox-story-kit/` theo `references/story-kit.md`. Anh chọn 2026-12-28. Kit có nhân vật riêng, 30 fps, có sẵn dựng cảnh và render. Hình ảnh theo `town-kit/` + `references/town.md`.
 - **Quy trình cũ** (nhân vật `RobloxRig.blend`, 60 fps): các lệnh bên dưới. Không trộn hai bộ nhân vật.
 
 ## Luồng làm một phim (quy trình cũ)
@@ -136,6 +138,7 @@ Cách tạm cho 3: chạy với `PYTHONUTF8=1`.
 
 ## Nhật ký
 
+- **2026-12-28** — Làm đoạn thử 13 giây "Light Bulb Town", anh duyệt phong cách. Tách thành `town-kit/` và `references/town.md`. Đang dở: làm truyện đầy đủ. Chưa chạy `town-kit/` trên Windows.
 - **2026-12-28** — Phân tích video mẫu Slowpoke, tìm repo miễn phí, thêm nguyên `roblox-story-kit/` theo lựa chọn của anh. Render thử trên máy đám mây (Blender 5.3.1) chạy được. Còn: cài kit trên máy anh (hỏi trước, dùng `--no-music`, workspace ở ổ D theo lời anh).
 - **2026-12-28** — Nối Chatterbox vào `voice.py` (`--chatterbox`), tạo giọng mẫu cho 3 nhân vật. Chưa commit. Còn: anh nghe duyệt giọng nhân vật, OpenCV, lỗi Windows ở `compare.py` và `review.py`.
 - **2026-12-28** — Tìm thấy Chatterbox, Kokoro, FFmpeg đã cài sẵn; tạo mẫu giọng Chatterbox thành công. Chờ anh nghe và quyết định có nối vào `voice.py` không.

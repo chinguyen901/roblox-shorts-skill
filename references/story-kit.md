@@ -4,7 +4,7 @@ A complete, unmodified copy of [kuorwel/Roblox-shorts-kit](https://github.com/ku
 
 Follow [its SKILL.md](../roblox-story-kit/SKILL.md) for the whole film. It has its own characters, sets, camera, effects, captions and render tools. Do not mix them with `cast.py` or `motion.py`: the rigs differ, and the kit runs at 30 fps while `motion.py` is written for 60.
 
-Leave the copy unmodified so it can be updated from upstream. Story-specific sets and props go in the workspace, in `videos/<slug>/shots.py`.
+Leave the copy unmodified so it can be updated from upstream. Story-specific sets and props go in the workspace, in `videos/<slug>/shots.py`. The shared town look is a separate add-on, see [town](town.md).
 
 ## Set up on Windows (PowerShell, from this repository)
 
@@ -27,4 +27,4 @@ To use Chatterbox instead of Kokoro, make the recording with `scripts/voice.py .
 
 ## What the kit does not have
 
-Its built-in town is made of simple box houses. For a shopping street, import [City Kit Commercial](https://opengameart.org/content/city-kit-commercial) and [City Kit Suburban](https://kenney.nl/assets/city-kit-suburban) (both CC0). Story props, such as a dial on a belt, roller skates or a greyhound, must be built for each film.
+Its built-in town is made of simple box houses. Use the street in [town](town.md), or import [City Kit Commercial](https://opengameart.org/content/city-kit-commercial) and [City Kit Suburban](https://kenney.nl/assets/city-kit-suburban) (both CC0). Story props, such as a dial on a belt, roller skates or a greyhound, must be built for each film.
