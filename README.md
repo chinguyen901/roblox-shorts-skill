@@ -30,6 +30,16 @@ Claude first tells you which tools are missing and asks before it installs them.
 - Claude cannot hear. Check the voice and the mix with headphones before you publish.
 - Voices, music and the character model are not in the download.
 
+## Default format and monetization
+
+New films are 2 to 3 minute 9:16 town Shorts. Every film follows [the monetization rules](references/monetization.md); the dashboard checks each script before producing it. Backgrounds are listed in [backgrounds](references/backgrounds.md).
+
+## Local dashboard (Windows)
+
+Double-click `start-dashboard.bat` (or run `python dashboard/server.py`) and open http://127.0.0.1:8766. Type an idea, approve the script, then the stills, then the final video. Renders run on this computer; story and scene code come from headless Claude Code sessions on your own plan, one model per step ([model routing](references/model-routing.md)).
+
+It needs the [story kit](references/story-kit.md) set up, plus `sherpa-onnx` and `soundfile` in the kit's Python and the CTC word-timing model in `<workspace>/models/ctc/` (see `town-kit/town_voice.py`). Films live in the workspace, not in this folder. Paths that differ on your computer go in `dashboard/config.local.json` (keys: see `config()` in `dashboard/util.py`).
+
 ## Credits and licences
 
 The scripts and guides in this repository have the [MIT licence](LICENSE). The character model has its own licence, described below.

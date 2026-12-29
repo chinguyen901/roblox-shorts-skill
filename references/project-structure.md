@@ -33,6 +33,10 @@ This skill does not include a renderer. Render the scenes with Blender itself: E
 - If you export scene data for another renderer, the exported data goes out of date when a scene is edited by hand. Export the current scene again first. Fog, water, light and captions can look different between renderers.
 - When you go from a small preview to the final size, for example from 900 × 1200 to 1080 × 1440, change the render resolution, the FFmpeg input size and every screen-space scale together. Check colour on a few representative frames first.
 
+## Dashboard contract
+
+The local dashboard renders a film of this pipeline when `mix.py`, `film.py` and `timeline.json` follow [this contract](../dashboard/prompts/classic_contract.md). `scripts/classic_render.py` renders the sections, skipping what exists, and `scripts/classic_finish.py` encodes the MP4.
+
 ## Things that went wrong before
 
 - A character turns or opens a door and an arm covers the speaker's mouth. Keep the mouth free while they talk.

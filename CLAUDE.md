@@ -35,6 +35,8 @@ Skill `roblox-shorts` cho Claude Code: làm một Short kiểu Roblox **nguyên 
 | `town-kit/` | Phần bổ sung của mình trên kit: phố, tóc, bóng đèn, giọng, âm thanh, render, phụ đề, ví dụ `light_bulb`, `light_bulb_full`. Anh duyệt phong cách 2026-12-28 |
 | `references/town.md` | Cách làm phim bằng `town-kit/`, các lỗi đã gặp |
 | `references/project-structure.md` | Cách chia thư mục và cảnh của một phim |
+| `references/monetization.md` | **Luật kiếm tiền YouTube, bắt buộc cho mọi video** |
+| `references/backgrounds.md` + `town-kit/scenes.py` | 15 bối cảnh ngoài phố, chọn theo kịch bản |
 | `scripts/convert_rig.py` | `.blend` R6 không xương → GLB cho `cast.py` |
 | `scripts/cast.py` | GLB hoặc `.blend` → dàn 6 nhân vật (copy `assets/source`, chạy faces, outfits, build, verify) |
 | `scripts/chatterbox_lines.py` | Worker Chatterbox cho `voice.py` |
@@ -47,8 +49,13 @@ Skill `roblox-shorts` cho Claude Code: làm một Short kiểu Roblox **nguyên 
 | `assets/source/build.py`, `deliver.py`, `poses.py` | Chạy trong Blender: UV, rig, phụ kiện, lưu `Cast.blend` |
 | `assets/source/verify.py` | Kiểm tra driver biểu cảm, xương, texture đã pack |
 | `assets/CREDITS.txt` | Credit model R6 |
+| `dashboard/`, `start-dashboard.bat` | Xưởng phim local: `server.py`, `engine.py`, `pipelines/`, `prompts/`, `web/` |
+| `references/model-routing.md` + `dashboard/models.json` | Quy tắc chọn model theo công đoạn (bắt buộc) |
+| `scripts/classic_render.py`, `classic_finish.py` | Render theo phân đoạn và encode cho quy trình cũ |
 
 ## Hai quy trình
+
+**Quy trình chính (anh chọn 2026-12-29): town**, Short YouTube 2–3 phút (mặc định ~150 giây, tối đa 180), 9:16. Quy trình cũ chỉ dùng khi anh yêu cầu.
 
 - **Short kiểu "In this town…"** (9:16, cắt nhanh, phụ đề từng từ): dùng nguyên `roblox-story-kit/` theo `references/story-kit.md`. Anh chọn 2026-12-28. Kit có nhân vật riêng, 30 fps, có sẵn dựng cảnh và render. Hình ảnh theo `town-kit/` + `references/town.md`.
 - **Quy trình cũ** (nhân vật `RobloxRig.blend`, 60 fps): các lệnh bên dưới. Không trộn hai bộ nhân vật.
@@ -66,12 +73,28 @@ review.py Film.mp4 Review01 --plan Plan01/check.json --mix Audio01/Mix.wav
 
 Quy trình cũ **không có** script dựng cảnh hay render: phần đó viết mới cho mỗi phim.
 
+## Dashboard local
+
+Mở `start-dashboard.bat` → http://127.0.0.1:8766. Ý tưởng → **duyệt kịch bản** → **duyệt ảnh từng cảnh** → render → **duyệt video**. Truyện và code cảnh do Claude Code gọi ngầm (gói Claude của anh); render, giọng, âm thanh, phụ đề chạy trên máy.
+
+- Phim nằm ở `D:\RobloxStories\videos\<slug>` (town) và `D:\RobloxStories\classic\<slug>` (cổ điển). Trạng thái ở `dash.json`, nhật ký ở `dash.log`.
+- Đường dẫn khác mặc định: `dashboard/config.local.json` (khóa xem `config()` trong `dashboard/util.py`).
+- Đo trên máy anh: town Nháp ~1 giây/khung, Chuẩn ~3,4 giây/khung (1 worker). Mỗi Blender ăn ~2,3 GB RAM; thiếu RAM thì tự giảm worker.
+- Blender đôi khi sập (access violation trong EEVEE, driver Intel, khi ít RAM): tự thử lại một lần.
+- `render.py` của kit không được dùng; `dashboard/blender/shot_plan.py` dựng thử **mọi cảnh** để bắt lỗi trước khi tốn giờ render.
+- `@S` của kit bọc mỗi cảnh trong một `lambda`: muốn lấy mã của cảnh phải mở closure.
+
+## Quy tắc model (bắt buộc)
+
+Việc máy làm được thì không gọi model. Kịch bản: Opus. Code cảnh, soát ảnh, sửa: Sonnet. Tiêu đề, mô tả: Haiku. Trượt kiểm tra 2 lần thì nâng một bậc, một lần, rồi hỏi anh. Chi tiết: `references/model-routing.md`. Áp dụng cả khi làm phim bằng chat (giao subagent đúng model).
+
 ## Quy tắc bắt buộc
 
 - Sản phẩm của phim ghi vào thư mục dự án của người dùng, không ghi vào thư mục skill. Tool luôn tạo thư mục mới (đã tồn tại thì báo lỗi).
 - Không ghi đè bản anh đã sửa tay hoặc đã duyệt. "Tiếp tục" thì không làm lại phần đã xong.
 - Hỏi trước khi tải hoặc cài bất cứ thứ gì; liệt kê đủ trong một lần.
-- Mặc định phim mới: tiếng Anh, ngôi thứ nhất, 3:4 (1080×1440), 60 fps. Có video mẫu thì theo mẫu.
+- Mặc định phim mới: town, tiếng Anh, ngôi thứ nhất, 9:16, 30 fps, 2–3 phút. Có video mẫu thì theo mẫu.
+- Mọi video phải theo `references/monetization.md` và qua công đoạn kiểm chính sách trước khi dựng. Chỉ dùng nhạc tự tổng hợp (Short trên 1 phút dính claim là bị chặn toàn cầu). Sổ các tập đã duyệt: `D:\RobloxStories\channel\episodes.json`.
 - Claude không nghe được: nhờ anh nghe bằng tai nghe trước khi chốt.
 - Trước khi anh đăng: đưa dòng credit R6 (CC BY-SA 4.0, xem README) và nhắc kiểm tra bản quyền nhạc.
 
@@ -93,6 +116,7 @@ Windows 11. Hướng dẫn trong repo viết bằng bash: dùng Git Bash hoặc 
 | Python 3.12.10 (`py -3.12`) | Có. Lệnh `python` trên PATH trỏ bản 3.11 |
 | numpy, scipy, Pillow, onnxruntime, espeakng-loader | Có (Python 3.12) |
 | OpenCV | Thiếu |
+| Story kit | Đã cài 2026-12-29 vào `D:\RobloxStories` (venv, Kokoro, `sherpa-onnx`, model CTC ~160 MB; không tải nhạc; chưa có file sfx ngoài bộ tự tổng hợp) |
 | Blender 5.3.1 | Có (cài 2026-12-28), `C:\Program Files\Blender Foundation\Blender 5.3`, không nằm trên PATH |
 | FFmpeg / ffprobe 9.1 | Có (winget Gyan.FFmpeg, trong User PATH). Shell cũ có thể chưa thấy: thêm thư mục `%LOCALAPPDATA%\Microsoft\WinGet\Packages\Gyan.FFmpeg_*\ffmpeg-*\bin` |
 | Chatterbox, Kokoro | Có sẵn ở `D:\ShortsStudio` (xem mục Giọng đọc) |
@@ -138,6 +162,8 @@ Cách tạm cho 3: chạy với `PYTHONUTF8=1`.
 
 ## Nhật ký
 
+- **2026-12-29 (2)** — Theo yêu cầu anh: town thành quy trình chính (2–3 phút), thêm `town-kit/scenes.py` (15 bối cảnh, đã chụp ảnh thử), luật kiếm tiền + công đoạn "Kiểm chính sách" + sổ tập. Nhắc anh: kênh đã trong YPP phải chấp nhận điều khoản mới trước 2027-01-31. Dashboard đang mở từ trước cần tắt rồi mở lại mới có code mới. Đã chạy thử một phim dài ("[THỬ]", `videos/phim-moi`) tới bước duyệt hình: 90 cảnh, 123 giây; sau đó mới chỉnh tỉ lệ 4,4 từ/giây (chưa thử lại). Chưa render phim dài, chưa thử lại quy trình cũ có bước kiểm chính sách.
+- **2026-12-29** — Cài story kit, làm dashboard local cho cả hai quy trình, thêm quy tắc model. Đã chạy thật: ví dụ `light-bulb`, một phim town mới từ ý tưởng ("Where My Shadow Goes", 19 giây), xuất lại "The Red String" từ khung cũ. Nhánh `feature/dashboard`, đã gộp vào `main` 2026-12-29. Còn: anh xem/duyệt 3 video trên dashboard và nghe âm thanh; **tạo phim mới bằng quy trình cổ điển chưa chạy thử** (mới thử render/ xuất).
 - **2026-12-28** — Làm xong phim đầy đủ "Light Bulb Town" (60 giây, 52 cảnh), nguồn ở `town-kit/example/light_bulb_full/`. Sửa `bulb()` trong `town.py`: đèn tắt nhanh thì tia sáng còn sót. Còn: anh nghe và duyệt phim, merge PR 1, chạy thử `town-kit/` trên Windows.
 - **2026-12-28** — Làm đoạn thử 13 giây "Light Bulb Town", anh duyệt phong cách. Tách thành `town-kit/` và `references/town.md`.
 - **2026-12-28** — Phân tích video mẫu Slowpoke, tìm repo miễn phí, thêm nguyên `roblox-story-kit/` theo lựa chọn của anh. Render thử trên máy đám mây (Blender 5.3.1) chạy được. Còn: cài kit trên máy anh (hỏi trước, dùng `--no-music`, workspace ở ổ D theo lời anh).

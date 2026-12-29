@@ -1,0 +1,14 @@
+{
+  "_rule": "references/model-routing.md. Cheapest tier that does the job well; after 2 failed checks go up one tier, once; then ask the user.",
+  "tiers": ["haiku", "sonnet", "opus"],
+  "attempts_before_escalation": 2,
+  "stages": {
+    "pitch":   { "model": "opus",   "why": "Ngắn nhưng quyết định video hay hay dở" },
+    "policy":  { "model": "sonnet", "why": "Chấm luật kiếm tiền, sai là mất doanh thu" },
+    "shots":   { "model": "sonnet", "why": "Viết code cảnh theo API có sẵn" },
+    "scenes":  { "model": "sonnet", "why": "Viết code cảnh theo hợp đồng có sẵn" },
+    "review":  { "model": "sonnet", "why": "Xem ảnh và sửa cảnh lỗi" },
+    "revise":  { "model": "sonnet", "why": "Sửa theo ghi chú của bạn" },
+    "publish": { "model": "haiku",  "why": "Tiêu đề và mô tả, việc ngắn" }
+  }
+}

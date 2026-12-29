@@ -1,11 +1,15 @@
 ---
 name: roblox-shorts
-description: "Make an original, narrated Roblox-style Short in Blender from start to finish. Study reference Shorts frame by frame, write a new story, build an R6 cast with face and outfit atlases, voice it with a local voice model, animate it, check it and deliver an MP4. Use for Roblox-style short films, reference analysis, character or voice samples, motion fixes and before/after comparisons. Not for Roblox Studio game code."
+description: "Make an original, narrated Roblox-style YouTube Short (2 to 3 minutes, 9:16 by default) in Blender from start to finish, within YouTube's monetization rules. Study reference Shorts frame by frame, write a new story, build an R6 cast with face and outfit atlases, voice it with a local voice model, animate it, check it and deliver an MP4. Use for Roblox-style short films, reference analysis, character or voice samples, motion fixes and before/after comparisons. Not for Roblox Studio game code."
 ---
 
 # Roblox Shorts
 
-Speak with the user in their own language, English by default. For the film itself, follow the user's choices or the existing project on language, characters, frame size and voice. For a new film with no other instruction, start with English first-person narration, 3:4 and 60 fps. If the user's reference shows another format, follow the reference.
+Speak with the user in their own language, English by default. For the film itself, follow the user's choices or the existing project on language, characters, frame size and voice. For a new film with no other instruction, make a town-kit Short: English first-person narration, 9:16, 30 fps, 2 to 3 minutes (about 150 seconds). If the user's reference shows another format, follow the reference.
+
+Every film must follow [the monetization rules](references/monetization.md): read them before writing the story, pass the policy gate before making pictures, and log the approved episode.
+
+Model routing is required: give each step the cheapest model that does it well, following [model routing](references/model-routing.md). To run films from a local dashboard instead of chat, see the README.
 
 ## Before you start
 
@@ -16,7 +20,7 @@ Speak with the user in their own language, English by default. For the film itse
 
 ## Choose the pipeline
 
-For a new "In this town/world ..." Short in 9:16 with fast cuts and one-word captions, use the complete kit in `roblox-story-kit/` and follow [the kit guide](references/story-kit.md) instead of the steps below. Use the look and tools in `town-kit/` on top of it, as described in [the town guide](references/town.md); the user has approved that look. Keep the steps below for existing projects, films with the user's own R6 model, and 3:4 or 60 fps films.
+The default for every new film is the town pipeline ("In this town/world ..." with fast cuts and one-word captions): use the complete kit in `roblox-story-kit/` and follow [the kit guide](references/story-kit.md) instead of the steps below. Use the look and tools in `town-kit/` on top of it, as described in [the town guide](references/town.md); the user has approved that look. Choose backgrounds to fit the story from [backgrounds](references/backgrounds.md). Keep the steps below for existing projects, films with the user's own R6 model, and 3:4 or 60 fps films.
 
 ## Pick up where the project is
 

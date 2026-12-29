@@ -5,6 +5,7 @@ An add-on to `roblox-story-kit/` for "In this town ..." Shorts. The user approve
 | File | What it does |
 |---|---|
 | `town.py` | Import in `shots.py`: `street`, `store`, `tree`, `day`, `dark`, `person`, `townie2`, `hero`, `sister`, `baker`, `hair`, `dress`, `bulb`, `step` |
+| `scenes.py` | Fifteen more backgrounds, one call each: see [backgrounds](backgrounds.md) |
 | `town_voice.py` | `script.txt` → Kokoro narration and a time for every word |
 | `town_sounds.py` | Synthesised effects (`ding whoosh boom thud pop clink powerdown sparkle`) and an original music bed |
 | `town_render.py` | Stills and final frames. Skips finished frames, so it can be stopped and restarted |
@@ -33,6 +34,10 @@ $PY town/town_finish.py <slug>
 ```
 
 `town_voice.py` needs `sherpa-onnx`, `soundfile` and a 150 MB speech model; its header names it. The kit's `tts.py` and `voice_run.py` do the same job with Whisper. Ask before downloading either.
+
+## Two to three minutes
+
+The default length is about 150 seconds (about 660 words at this voice), never over 180. Write it in acts: rule, problem, two or three escalations each in a new place, turn, payoff. One shot every 1.5 to 2 seconds. Follow [the monetization rules](monetization.md).
 
 ## What made the sample work
 
