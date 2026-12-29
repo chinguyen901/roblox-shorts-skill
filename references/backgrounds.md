@@ -1,6 +1,25 @@
-# Backgrounds (`town-kit/scenes.py`)
+# Backgrounds
 
-Pick the set from what the narration says, not from habit. In `shots.py`, after the `town` import:
+## Every film gets its own places (`town-kit/setkit.py`)
+
+Do not reuse stock sets as they are. After the script is approved, write `places.py` in the film's folder: one function per place the story needs (at least 3 for a film of 2 minutes or more), built from the blocks in `setkit.py` (rooms, ground and sky, water, mountains, trees, houses, towers, vehicles, furniture, signs, glowing things) and, for anything else, `block` / `tube` / `ball`.
+
+```python
+from setkit import *
+
+def lighthouse_night(when="night"):
+    outdoor(when, ground="#5b5f66"); water((0, 60), (200, 90)); tower((-6, 16), h=14)
+
+PLACES = {"lighthouse_night": "rocks, sea, lighthouse"}
+```
+
+In `shots.py`: `sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from places import *`.
+
+Look at a still of each place before writing shots (the dashboard does this in its "Thiết kế bối cảnh" stage; by hand: `blender -b --factory-startup -P dashboard/blender/place_stills.py -- <workspace> <slug>`, pictures go to `videos/<slug>/places/`). The actors hide whatever is low and straight behind them: put the telling objects beside them or above their heads.
+
+## Ready sets (`town-kit/scenes.py`)
+
+Use them as a base to add the story's own things to, or as a fallback. In `shots.py`, after the `town` import:
 
 ```python
 from scenes import *
@@ -36,4 +55,4 @@ The kit has more: `W.classroom_day`, `W.cockpit`, `W.tv_room`, `W2.flower_shop`,
 - A film of 2 to 3 minutes uses at least three places, and changes place when the story moves.
 - One place per shot: call one set function, then add people and props.
 - A shot never inherits from the one before; every shot builds its own set, sky and light.
-- A story that needs a place not listed: build the props in `shots.py`, or add a function to `scenes.py` and check a still before using it.
+- A place that several films need can move into `setkit.py` or `scenes.py`; check a still first.

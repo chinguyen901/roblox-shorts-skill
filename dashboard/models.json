@@ -5,6 +5,7 @@
   "stages": {
     "pitch":   { "model": "opus",   "why": "Ngắn nhưng quyết định video hay hay dở" },
     "policy":  { "model": "sonnet", "why": "Chấm luật kiếm tiền, sai là mất doanh thu" },
+    "sets":    { "model": "sonnet", "why": "Thiết kế bối cảnh riêng theo kịch bản" },
     "shots":   { "model": "sonnet", "why": "Viết code cảnh theo API có sẵn" },
     "scenes":  { "model": "sonnet", "why": "Viết code cảnh theo hợp đồng có sẵn" },
     "review":  { "model": "sonnet", "why": "Xem ảnh và sửa cảnh lỗi" },

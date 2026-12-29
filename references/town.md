@@ -5,6 +5,7 @@ An add-on to `roblox-story-kit/` for "In this town ..." Shorts. The user approve
 | File | What it does |
 |---|---|
 | `town.py` | Import in `shots.py`: `street`, `store`, `tree`, `day`, `dark`, `person`, `townie2`, `hero`, `sister`, `baker`, `hair`, `dress`, `bulb`, `step` |
+| `setkit.py` | Blocks for the film's own places (`places.py`): see [backgrounds](backgrounds.md) |
 | `scenes.py` | Fifteen more backgrounds, one call each: see [backgrounds](backgrounds.md) |
 | `town_voice.py` | `script.txt` → Kokoro narration and a time for every word |
 | `town_sounds.py` | Synthesised effects (`ding whoosh boom thud pop clink powerdown sparkle`) and an original music bed |

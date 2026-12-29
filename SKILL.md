@@ -20,7 +20,7 @@ Model routing is required: give each step the cheapest model that does it well, 
 
 ## Choose the pipeline
 
-The default for every new film is the town pipeline ("In this town/world ..." with fast cuts and one-word captions): use the complete kit in `roblox-story-kit/` and follow [the kit guide](references/story-kit.md) instead of the steps below. Use the look and tools in `town-kit/` on top of it, as described in [the town guide](references/town.md); the user has approved that look. Choose backgrounds to fit the story from [backgrounds](references/backgrounds.md). Keep the steps below for existing projects, films with the user's own R6 model, and 3:4 or 60 fps films.
+The default for every new film is the town pipeline ("In this town/world ..." with fast cuts and one-word captions): use the complete kit in `roblox-story-kit/` and follow [the kit guide](references/story-kit.md) instead of the steps below. Use the look and tools in `town-kit/` on top of it, as described in [the town guide](references/town.md); the user has approved that look. Give every film its own places, designed from its script, as described in [backgrounds](references/backgrounds.md). Keep the steps below for existing projects, films with the user's own R6 model, and 3:4 or 60 fps films.
 
 ## Pick up where the project is
 

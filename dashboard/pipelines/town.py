@@ -45,7 +45,8 @@ def refs(ctx):
         "story.md": util.SKILL / "references/story.md", "PLAYBOOK.md": kit / "PLAYBOOK.md",
         "town.md": util.SKILL / "references/town.md", "town.py": util.SKILL / "town-kit/town.py",
         "example_shots.py": util.SKILL / "town-kit/example/light_bulb/shots.py",
-        "backgrounds.md": util.SKILL / "references/backgrounds.md", "scenes.py": util.SKILL / "town-kit/scenes.py"})
+        "backgrounds.md": util.SKILL / "references/backgrounds.md", "scenes.py": util.SKILL / "town-kit/scenes.py",
+        "setkit.py": util.SKILL / "town-kit/setkit.py"})
     api = api_index(kit)
     (ctx.p.dir / "_ref/api.txt").write_text(api, encoding="utf-8")
 
@@ -101,10 +102,54 @@ def make_plan(ctx):
 def check_shots(ctx):
     if not (ctx.p.dir / "shots.py").is_file():
         return "shots.py was not written"
+    text = (ctx.p.dir / "shots.py").read_text(encoding="utf-8")
+    unused = [n for n in util.rjson(ctx.p.dir / "places.json", {}) or {} if not re.search(rf"\b{n}\(", text)]
+    if unused:
+        return "shots.py never uses these places from places.py: " + ", ".join(unused)
     try:
         make_plan(ctx)
     except Failed as e:
         return str(e)
+
+
+def min_places(ctx):
+    s = int(ctx.state.get("brief", {}).get("seconds", 150))
+    return 3 if s >= 120 else 2 if s >= 45 else 1
+
+
+def shoot_places(ctx):
+    """Build and photograph every place of places.py, then put them on contact sheets."""
+    sync_town()
+    out = ctx.p.dir / "places"
+    shutil.rmtree(out, ignore_errors=True)
+    (ctx.p.dir / "places.json").unlink(missing_ok=True)
+    ctx.command(blender(util.HERE / "blender/place_stills.py", ws(), ctx.p.slug), ws(), quiet=True)
+    names = util.rjson(ctx.p.dir / "places.json")
+    util.wjson(out / "items.json", [[str(out / f"{n}.png"), n] for n in names])
+    ctx.command(kit_py(util.HERE / "sheet.py", out / "items.json", out), ws(), quiet=True)
+    return names
+
+
+def sets(ctx):
+    """Claude designs places for this story, then looks at their pictures and fixes the weak ones."""
+    refs(ctx)
+    policy.write_recent(ctx.p.dir)
+    need = min_places(ctx)
+
+    def check():
+        if not (ctx.p.dir / "places.py").is_file():
+            return "places.py was not written"
+        try:
+            names = shoot_places(ctx)
+        except Failed as e:
+            return str(e)
+        if len(names) < need:
+            return f"places.py has {len(names)} places, this film needs at least {need}"
+
+    ctx.claude("sets", lambda fb: common.prompt("town_sets.md", fb, min=need), check)
+    ctx.log("Đã chụp ảnh bối cảnh, soát lại một lượt")
+    ctx.claude("sets", lambda fb: common.prompt("town_sets_review.md", fb), check)
+    ctx.log("Bối cảnh: " + ", ".join(util.rjson(ctx.p.dir / "places.json")))
 
 
 # ---- local stages -------------------------------------------------------------------------
@@ -222,6 +267,7 @@ STAGES = [
     Stage("gate_script", "Duyệt kịch bản", "gate"),
     policy.STAGE,
     Stage("voice", "Giọng đọc", "local", run=voice),
+    Stage("sets", "Thiết kế bối cảnh", "claude", run=sets),
     Stage("shots", "Dựng cảnh", "claude", prompt=shots_prompt, check=check_shots),
     Stage("stills", "Ảnh thử", "local", run=lambda ctx: (make_plan(ctx), stills(ctx))),
     Stage("review", "Soát ảnh", "claude", run=review),
@@ -244,7 +290,7 @@ def create(p, opts):
     src = util.SKILL / "town-kit/example" / name
     for f in ("script.txt", "shots.py"):
         shutil.copyfile(src / f, p.dir / f)
-    return ["pitch", "gate_script", "policy", "shots", "review", "publish"]
+    return ["pitch", "gate_script", "policy", "sets", "shots", "review", "publish"]
 
 
 def write_script(p, title, script):

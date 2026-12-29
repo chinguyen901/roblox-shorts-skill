@@ -54,11 +54,23 @@ sources = {i: inspect.getsource(author_function(s["fn"])) for i, s in V.shots.it
 common = text
 for src in sources.values():          # helpers and constants shared by all shots
     common = common.replace(src, "")
+# A film's own places.py counts too: a change to one place re-renders only the shots that use it.
+places = sys.modules.get("places")
+place_src, used = {}, {i: "" for i in V.shots}
+if places:
+    place_src = {n: inspect.getsource(getattr(places, n)) for n in places.PLACES}
+    rest = open(places.__file__, encoding="utf-8").read()
+    for src in place_src.values():
+        rest = rest.replace(src, "")
+    shared = common
+    common += rest
+    for i in V.shots:
+        used[i] = "".join(s for n, s in place_src.items() if re.search(rf"\b{n}\b", sources[i] + shared))
 shots = []
 for i in sorted(V.shots):
     s = V.shots[i]
     a, b = F(s["t0"]), F(s["t1"]) - 1
-    h = hashlib.sha1(f"{common}|{sources[i]}|{a}|{b}|{s['t0']}|{s['t1']}".encode()).hexdigest()[:12]
+    h = hashlib.sha1(f"{common}|{sources[i]}{used[i]}|{a}|{b}|{s['t0']}|{s['t1']}".encode()).hexdigest()[:12]
     words = " ".join(w["word"] for w in V.span(s["t0"], s["t1"]))
     shots.append(dict(id=i, t0=round(s["t0"], 3), t1=round(s["t1"], 3), a=a, b=b,
                       desc=s["desc"] or re.sub(r"\s+", " ", words)[:80], words=words, hash=h))

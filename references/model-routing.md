@@ -6,6 +6,7 @@ Use the cheapest model that does the step well. The table lives in [`dashboard/m
 |---|---|---|
 | Story proposals (2, short) | opus | Decides whether the film is any good; the output is small |
 | Monetization gate (`policy.json`) | sonnet | A wrong pass costs the channel |
+| The film's own places (`places.py`), then one look at their pictures | sonnet | Two short sessions |
 | Shot code (`shots.py`, `film.py`, `mix.py`) | sonnet | Code against a known API |
 | Looking at stills and fixing shots; applying the user's notes | sonnet | |
 | Title, description, hashtags | haiku | Short and routine |

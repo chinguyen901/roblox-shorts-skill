@@ -9,7 +9,7 @@ const STATUS = { running: ["⚙", "Đang chạy"], queued: ["⏳", "Xếp hàng"
 const STEP = { pending: "Chưa tới", running: "Đang làm", waiting: "Chờ bạn", done: "Xong", failed: "Lỗi", stopped: "Đã dừng", skipped: "Có sẵn" };
 const ZONES = [
   { id: "write", name: "Biên kịch", stages: ["pitch", "gate_script", "policy", "voice"], x: 190, y: 120, art: "book" },
-  { id: "build", name: "Dựng cảnh", stages: ["shots", "scenes", "stills", "review", "gate_stills"], x: 1010, y: 120, art: "plan" },
+  { id: "build", name: "Dựng cảnh", stages: ["sets", "shots", "scenes", "stills", "review", "gate_stills"], x: 1010, y: 120, art: "plan" },
   { id: "render", name: "Xưởng render", stages: ["render", "sound", "finish"], x: 190, y: 405, art: "gear" },
   { id: "check", name: "Kiểm định & đăng", stages: ["publish", "gate_final"], x: 1010, y: 405, art: "shield" },
 ];

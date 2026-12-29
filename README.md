@@ -32,7 +32,7 @@ Claude first tells you which tools are missing and asks before it installs them.
 
 ## Default format and monetization
 
-New films are 2 to 3 minute 9:16 town Shorts. Every film follows [the monetization rules](references/monetization.md); the dashboard checks each script before producing it. Backgrounds are listed in [backgrounds](references/backgrounds.md).
+New films are 2 to 3 minute 9:16 town Shorts. Every film follows [the monetization rules](references/monetization.md); the dashboard checks each script before producing it. Each film gets [its own backgrounds](references/backgrounds.md), designed from its script.
 
 ## Set up a new Windows machine
 

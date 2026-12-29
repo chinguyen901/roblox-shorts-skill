@@ -25,6 +25,12 @@ class Stage:
         self.model_key = model_key or sid
 
 
+def passed_by(stages, records):
+    """Stages added to the program after a film was already past them: no record, but a later stage ran."""
+    ran = [i for i, s in enumerate(stages) if records.get(s.id, {}).get("status") not in (None, "pending", "skipped")]
+    return {s.id for s in stages[:max(ran, default=0)] if s.id not in records}
+
+
 class Project:
     def __init__(self, path):
         self.dir = Path(path)
@@ -243,9 +249,11 @@ class Engine:
                 self.live.pop(slug, None)
 
     def _run(self, p):
-        for stage in self.pipeline(p).STAGES:
+        stages = self.pipeline(p).STAGES
+        old = passed_by(stages, p.load().get("stages", {}))
+        for stage in stages:
             st = p.load().get("stages", {}).get(stage.id, {})
-            if st.get("status") in ("done", "skipped"):
+            if stage.id in old or st.get("status") in ("done", "skipped"):
                 continue
             if stage.kind == "gate":
                 p.stage_set(stage.id, status="waiting", since=time.time())

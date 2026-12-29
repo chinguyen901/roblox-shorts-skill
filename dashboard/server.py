@@ -19,7 +19,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import util  # noqa: E402
-from engine import Engine  # noqa: E402
+from engine import Engine, passed_by  # noqa: E402
 from pipelines import classic, common, policy, town  # noqa: E402
 
 WEB = util.HERE / "web"
@@ -64,8 +64,9 @@ def summary(p):
     st = s.get("stages", {})
     routing = util.models()["stages"]
     stages = []
+    old = passed_by(pipe.STAGES, st)
     for x in pipe.STAGES:
-        v = st.get(x.id, {})
+        v = {"status": "skipped"} if x.id in old else st.get(x.id, {})
         stages.append({"id": x.id, "label": x.label, "kind": x.kind, "status": v.get("status", "pending"),
                        "seconds": v.get("seconds", 0), "started": v.get("started"), "error": v.get("error"),
                        "model": (v.get("model") or routing[x.model_key]["model"]) if x.kind == "claude" else None})

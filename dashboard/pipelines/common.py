@@ -124,9 +124,11 @@ def drop_changed(ctx, scenes, frames_dir, name, quality):
     for s in scenes:
         sid = str(s["id"])
         if everything or (sid in old and old[sid] != s["hash"]):
-            for f in range(s["a"], s["b"] + 1):
-                (frames_dir / name.format(f)).unlink(missing_ok=True)
-            ctx.log(f"Cảnh {sid} đã đổi, render lại")
+            old_frames = [f for f in (frames_dir / name.format(n) for n in range(s["a"], s["b"] + 1)) if f.is_file()]
+            for f in old_frames:
+                f.unlink()
+            if old_frames:          # nothing rendered yet: nothing to report
+                ctx.log(f"Cảnh {sid} đã đổi, render lại")
     ctx.p.update(lambda st: st.update(rendered={str(s["id"]): s["hash"] for s in scenes}, rendered_quality=quality))
 
 

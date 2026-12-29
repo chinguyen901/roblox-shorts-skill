@@ -36,7 +36,7 @@ Skill `roblox-shorts` cho Claude Code: làm một Short kiểu Roblox **nguyên 
 | `references/town.md` | Cách làm phim bằng `town-kit/`, các lỗi đã gặp |
 | `references/project-structure.md` | Cách chia thư mục và cảnh của một phim |
 | `references/monetization.md` | **Luật kiếm tiền YouTube, bắt buộc cho mọi video** |
-| `references/backgrounds.md` + `town-kit/scenes.py` | 15 bối cảnh ngoài phố, chọn theo kịch bản |
+| `references/backgrounds.md`, `town-kit/setkit.py`, `town-kit/scenes.py` | Mỗi phim tự dựng bối cảnh riêng (`places.py` trong thư mục phim) bằng khối trong `setkit.py`; `scenes.py` là 15 cảnh sẵn để làm nền hoặc dự phòng |
 | `setup.bat` | Cài máy mới (Windows): liệt kê thứ thiếu, hỏi một lần rồi cài; `-check` chỉ kiểm tra |
 | `scripts/convert_rig.py` | `.blend` R6 không xương → GLB cho `cast.py` |
 | `scripts/cast.py` | GLB hoặc `.blend` → dàn 6 nhân vật (copy `assets/source`, chạy faces, outfits, build, verify) |
@@ -84,6 +84,9 @@ Mở `start-dashboard.bat` → http://127.0.0.1:8766. Ý tưởng → **duyệt 
 - Blender đôi khi sập (access violation trong EEVEE, driver Intel, khi ít RAM): tự thử lại một lần.
 - `render.py` của kit không được dùng; `dashboard/blender/shot_plan.py` dựng thử **mọi cảnh** để bắt lỗi trước khi tốn giờ render.
 - `@S` của kit bọc mỗi cảnh trong một `lambda`: muốn lấy mã của cảnh phải mở closure.
+
+- Công đoạn "Thiết kế bối cảnh" (sau giọng đọc, trước dựng cảnh): AI viết `places.py`, máy chụp mỗi nơi vào `places/`, AI xem ảnh và sửa một lượt. `shot_plan.py` tính cả `places.py` vào mã cảnh.
+- Thêm công đoạn mới vào dây chuyền: `engine.passed_by` coi nó là đã qua với phim đã chạy xa hơn.
 
 ## Quy tắc model (bắt buộc)
 
@@ -163,6 +166,7 @@ Cách tạm cho 3: chạy với `PYTHONUTF8=1`.
 
 ## Nhật ký
 
+- **2026-12-29 (4)** — Theo yêu cầu anh: bối cảnh riêng theo từng kịch bản (`setkit.py`, công đoạn `sets`). Thử thật công đoạn này trên bản sao kịch bản "My Bed Walked Out at Midnight": 7 nơi, khoảng 4 phút, 2 lượt Sonnet (~0,85 USD quy đổi API). **Chưa thử** bước dựng cảnh dùng `places.py` bằng AI. Sửa luôn lỗi phim cũ hiện "Đã dừng" vì thiếu công đoạn mới. Dashboard phải tắt mở lại mới có. Chưa commit. Sau đó theo yêu cầu anh: áp 7 bối cảnh vào `phim-moi-2` (đổi lời gọi nền trong `shots.py` bằng script, AI soát ảnh 2 vòng), đang chờ anh duyệt hình; bản cũ ở `truoc_boi_canh/`.
 - **2026-12-29 (3)** — Viết `setup.bat` cho máy mới. Trên máy này mới chạy `-check`; **chưa chạy cài thật trên máy trống**. Không cài quy trình cũ (cần `shorts-studio-v8`).
 - **2026-12-29 (2)** — Theo yêu cầu anh: town thành quy trình chính (2–3 phút), thêm `town-kit/scenes.py` (15 bối cảnh, đã chụp ảnh thử), luật kiếm tiền + công đoạn "Kiểm chính sách" + sổ tập. Nhắc anh: kênh đã trong YPP phải chấp nhận điều khoản mới trước 2027-01-31. Dashboard đang mở từ trước cần tắt rồi mở lại mới có code mới. Đã chạy thử một phim dài ("[THỬ]", `videos/phim-moi`) tới bước duyệt hình: 90 cảnh, 123 giây; sau đó mới chỉnh tỉ lệ 4,4 từ/giây (chưa thử lại). Chưa render phim dài, chưa thử lại quy trình cũ có bước kiểm chính sách.
 - **2026-12-29** — Cài story kit, làm dashboard local cho cả hai quy trình, thêm quy tắc model. Đã chạy thật: ví dụ `light-bulb`, một phim town mới từ ý tưởng ("Where My Shadow Goes", 19 giây), xuất lại "The Red String" từ khung cũ. Nhánh `feature/dashboard`, đã gộp vào `main` 2026-12-29. Còn: anh xem/duyệt 3 video trên dashboard và nghe âm thanh; **tạo phim mới bằng quy trình cổ điển chưa chạy thử** (mới thử render/ xuất).
