@@ -37,6 +37,7 @@ Skill `roblox-shorts` cho Claude Code: làm một Short kiểu Roblox **nguyên 
 | `references/project-structure.md` | Cách chia thư mục và cảnh của một phim |
 | `references/monetization.md` | **Luật kiếm tiền YouTube, bắt buộc cho mọi video** |
 | `references/backgrounds.md` + `town-kit/scenes.py` | 15 bối cảnh ngoài phố, chọn theo kịch bản |
+| `setup.bat` | Cài máy mới (Windows): liệt kê thứ thiếu, hỏi một lần rồi cài; `-check` chỉ kiểm tra |
 | `scripts/convert_rig.py` | `.blend` R6 không xương → GLB cho `cast.py` |
 | `scripts/cast.py` | GLB hoặc `.blend` → dàn 6 nhân vật (copy `assets/source`, chạy faces, outfits, build, verify) |
 | `scripts/chatterbox_lines.py` | Worker Chatterbox cho `voice.py` |
@@ -162,6 +163,7 @@ Cách tạm cho 3: chạy với `PYTHONUTF8=1`.
 
 ## Nhật ký
 
+- **2026-12-29 (3)** — Viết `setup.bat` cho máy mới. Trên máy này mới chạy `-check`; **chưa chạy cài thật trên máy trống**. Không cài quy trình cũ (cần `shorts-studio-v8`).
 - **2026-12-29 (2)** — Theo yêu cầu anh: town thành quy trình chính (2–3 phút), thêm `town-kit/scenes.py` (15 bối cảnh, đã chụp ảnh thử), luật kiếm tiền + công đoạn "Kiểm chính sách" + sổ tập. Nhắc anh: kênh đã trong YPP phải chấp nhận điều khoản mới trước 2027-01-31. Dashboard đang mở từ trước cần tắt rồi mở lại mới có code mới. Đã chạy thử một phim dài ("[THỬ]", `videos/phim-moi`) tới bước duyệt hình: 90 cảnh, 123 giây; sau đó mới chỉnh tỉ lệ 4,4 từ/giây (chưa thử lại). Chưa render phim dài, chưa thử lại quy trình cũ có bước kiểm chính sách.
 - **2026-12-29** — Cài story kit, làm dashboard local cho cả hai quy trình, thêm quy tắc model. Đã chạy thật: ví dụ `light-bulb`, một phim town mới từ ý tưởng ("Where My Shadow Goes", 19 giây), xuất lại "The Red String" từ khung cũ. Nhánh `feature/dashboard`, đã gộp vào `main` 2026-12-29. Còn: anh xem/duyệt 3 video trên dashboard và nghe âm thanh; **tạo phim mới bằng quy trình cổ điển chưa chạy thử** (mới thử render/ xuất).
 - **2026-12-28** — Làm xong phim đầy đủ "Light Bulb Town" (60 giây, 52 cảnh), nguồn ở `town-kit/example/light_bulb_full/`. Sửa `bulb()` trong `town.py`: đèn tắt nhanh thì tia sáng còn sót. Còn: anh nghe và duyệt phim, merge PR 1, chạy thử `town-kit/` trên Windows.

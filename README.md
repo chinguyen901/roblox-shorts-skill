@@ -34,6 +34,10 @@ Claude first tells you which tools are missing and asks before it installs them.
 
 New films are 2 to 3 minute 9:16 town Shorts. Every film follows [the monetization rules](references/monetization.md); the dashboard checks each script before producing it. Backgrounds are listed in [backgrounds](references/backgrounds.md).
 
+## Set up a new Windows machine
+
+Clone the repository and double-click `setup.bat`. It lists what is missing, asks once, then installs it: Git, Python 3.12, Blender, FFmpeg, Claude Code, the Python packages, the story kit and both speech models. `setup.bat -check` only reports; `-workspace E:\Films` changes where films are stored. It does not set up the classic 3:4 pipeline, which needs the separate `shorts-studio-v8` project for its voice.
+
 ## Local dashboard (Windows)
 
 Double-click `start-dashboard.bat` (or run `python dashboard/server.py`) and open http://127.0.0.1:8766. Type an idea, approve the script, then the stills, then the final video. Renders run on this computer; story and scene code come from headless Claude Code sessions on your own plan, one model per step ([model routing](references/model-routing.md)).
